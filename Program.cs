@@ -59,6 +59,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+// Serves images uploaded by the admin while the app is running
+// (MapStaticAssets below only knows the files that existed when the app was built).
+app.UseStaticFiles();
+
 app.UseSession();
 app.UseAuthentication(); // who is the user? (reads the login cookie)
 app.UseAuthorization();  // is this user allowed here? (checks [Authorize])

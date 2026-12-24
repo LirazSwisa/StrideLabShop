@@ -1,0 +1,11 @@
+@{
+    // Highlights the tab of the current page, e.g. EditProduct belongs to "Manage Products".
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string Active(bool isActive) => isActive ? "active" : "";
+}
+
+<nav class="nav nav-underline border-bottom mb-4" aria-label="Admin">
+    <a class="nav-link link-body-emphasis @Active(action == "Index")" asp-controller="Admin" asp-action="Index">Dashboard</a>
+    <a class="nav-link link-body-emphasis @Active(action.Contains("Product"))" asp-controller="Admin" asp-action="Products">Manage Products</a>
+    <a class="nav-link link-body-emphasis @Active(action.Contains("Order"))" asp-controller="Admin" asp-action="Orders">Manage Orders</a>
+</nav>

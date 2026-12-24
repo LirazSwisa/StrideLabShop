@@ -10,4 +10,13 @@ document.addEventListener("DOMContentLoaded", () => {
             button.setAttribute("aria-label", show ? "Hide password" : "Show password");
         });
     });
+
+    // Asks before submitting a form that has a data-confirm="question" attribute.
+    document.querySelectorAll("form[data-confirm]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            if (!confirm(form.dataset.confirm)) {
+                event.preventDefault();
+            }
+        });
+    });
 });

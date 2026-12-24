@@ -1,0 +1,50 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<h1 class="h3 mb-3">Manage Orders</h1>
+<partial name="_AdminNav" />
+
+@if (Model.Count == 0)
+{
+    <div class="panel text-center text-secondary p-5">No orders yet.</div>
+}
+else
+{
+    <div class="panel table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Date (UTC)</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col" class="text-end">Total</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Delivery</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@order.Id</td>
+                        <td>@order.OrderDate.ToString("MMM d, yyyy HH:mm")</td>
+                        <td>
+                            @order.User!.FullName
+                            <div class="small text-secondary">@order.User.Email</div>
+                        </td>
+                        <td class="text-end">@order.TotalAmount.ToString("C")</td>
+                        <td><partial name="_StatusBadge" model="order.PaymentStatus" /></td>
+                        <td><partial name="_StatusBadge" model="order.Status" /></td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-light border text-nowrap" asp-action="OrderDetails" asp-route-id="@order.Id"
+                               aria-label="View details of order @order.Id">View Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

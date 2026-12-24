@@ -1,0 +1,14 @@
+@model string
+@{
+    // Used for both delivery status and payment status.
+    var style = Model switch
+    {
+        "Delivered" or "Paid" => "text-bg-success",
+        "Shipped" => "text-bg-primary",
+        "Processing" => "text-bg-info",
+        "Pending" => "text-bg-warning",
+        "Cancelled" or "Failed" => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+}
+<span class="badge @style">@Model</span>

@@ -1,0 +1,19 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = "Edit product";
+}
+
+<h1 class="h3 mb-3">Edit product</h1>
+<partial name="_AdminNav" />
+
+@* multipart/form-data is required for file uploads. *@
+<form asp-action="EditProduct" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post"
+      enctype="multipart/form-data" class="panel p-4">
+    <partial name="_ProductForm" />
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a class="btn btn-light border" asp-action="Products">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

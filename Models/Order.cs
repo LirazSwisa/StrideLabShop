@@ -4,6 +4,9 @@ namespace StrideLabShop.Models;
 
 public class Order
 {
+    // The delivery statuses an admin can choose from. Keep in sync with the pattern on Status below.
+    public static readonly string[] AllowedStatuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+
     public int Id { get; set; }
 
     public int UserId { get; set; }
@@ -17,7 +20,7 @@ public class Order
 
     [Required]
     [StringLength(20)]
-    [RegularExpression("^(Pending|Processing|Shipped|Delivered)$")]
+    [RegularExpression("^(Pending|Processing|Shipped|Delivered|Cancelled)$")]
     public string Status { get; set; } = "Pending";
 
     // No default "Paid": the checkout code must set the result explicitly.

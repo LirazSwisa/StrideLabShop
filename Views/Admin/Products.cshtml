@@ -1,0 +1,95 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Manage Products";
+    const int lowStockLimit = 10;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Manage Products</h1>
+    <a class="btn btn-primary" asp-action="CreateProduct">Add product</a>
+</div>
+<partial name="_AdminNav" />
+
+<div class="panel table-responsive">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col" class="text-end">Price</th>
+                <th scope="col" class="text-end">Discount</th>
+                <th scope="col" class="text-end">Stock</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <img class="admin-thumb" src="@Url.Content("~" + product.ImageUrl)" alt="" loading="lazy" />
+                            <span class="fw-semibold">@product.Name</span>
+                        </div>
+                    </td>
+                    <td>@product.Category!.Name</td>
+                    <td class="text-end">@product.Price.ToString("C")</td>
+                    <td class="text-end">
+                        @if (product.HasActiveDiscount)
+                        {
+                            <span class="price-sale fw-semibold">@product.DiscountPrice?.ToString("C")</span>
+                        }
+                        else if (product.DiscountPrice.HasValue && product.DiscountStartDate > DateTime.UtcNow)
+                        {
+                            <span class="text-secondary">@product.DiscountPrice?.ToString("C")<br /><small>from @product.DiscountStartDate?.ToString("MMM d")</small></span>
+                        }
+                        else
+                        {
+                            <span class="text-secondary">&ndash;</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (product.StockQuantity == 0)
+                        {
+                            <span class="badge text-bg-danger">0 &middot; Out</span>
+                        }
+                        else if (product.StockQuantity < lowStockLimit)
+                        {
+                            <span class="badge text-bg-warning">@product.StockQuantity &middot; Low</span>
+                        }
+                        else
+                        {
+                            @product.StockQuantity
+                        }
+                    </td>
+                    <td>
+                        @if (product.IsHidden)
+                        {
+                            <span class="badge text-bg-secondary">Hidden</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-success">Visible</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a class="btn btn-sm btn-light border" asp-action="EditProduct" asp-route-id="@product.Id"
+                               aria-label="Edit @product.Name">Edit</a>
+                            <form asp-action="ToggleHideProduct" asp-route-id="@product.Id" method="post">
+                                <button type="submit" class="btn btn-sm btn-light border"
+                                        aria-label="@(product.IsHidden ? "Unhide" : "Hide") @product.Name">@(product.IsHidden ? "Unhide" : "Hide")</button>
+                            </form>
+                            <form asp-action="DeleteProduct" asp-route-id="@product.Id" method="post"
+                                  data-confirm="Delete &quot;@product.Name&quot;? It will be removed from the shop.">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        aria-label="Delete @product.Name">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

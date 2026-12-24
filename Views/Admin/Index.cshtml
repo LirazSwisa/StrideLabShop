@@ -1,8 +1,26 @@
+@model AdminDashboardViewModel
 @{
     ViewData["Title"] = "Admin Dashboard";
+    var cards = new[]
+    {
+        (Label: "Active products", Value: Model.ActiveProducts),
+        (Label: "Out of stock", Value: Model.OutOfStockProducts),
+        (Label: "Total orders", Value: Model.TotalOrders),
+        (Label: "Registered customers", Value: Model.RegisteredCustomers)
+    };
 }
 
-<div class="panel text-center p-5">
-    <h1 class="h3">Admin Dashboard</h1>
-    <p class="text-secondary mb-0">Coming in Phase 4.</p>
+<h1 class="h3 mb-3">Admin Dashboard</h1>
+<partial name="_AdminNav" />
+
+<div class="row row-cols-2 row-cols-lg-4 g-3">
+    @foreach (var card in cards)
+    {
+        <div class="col">
+            <div class="panel p-3 h-100">
+                <div class="text-secondary">@card.Label</div>
+                <div class="fs-2 fw-bold">@card.Value</div>
+            </div>
+        </div>
+    }
 </div>
