@@ -30,6 +30,10 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CartService>();
 
+// AI assistant. After 15 seconds without a reply it falls back to the local catalog search.
+builder.Services.AddScoped<AiAssistantService>();
+builder.Services.AddHttpClient("AiAssistant", client => client.Timeout = TimeSpan.FromSeconds(15));
+
 // Authentication: after login, the user's claims (id, name, email, role) are stored in an encrypted cookie.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>

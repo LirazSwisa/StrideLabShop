@@ -1,0 +1,45 @@
+@using StrideLabShop.Controllers
+@{
+    ViewData["Title"] = "AI Assistant";
+    var samplePrompts = new[]
+    {
+        "Running shoes under $150",
+        "What's on sale right now?",
+        "Best GPS watch in stock",
+        "Recovery gear for sore legs"
+    };
+}
+
+<div class="chat-page mx-auto">
+    <h1 class="h3 mb-1">AI Assistant</h1>
+    <p class="text-secondary">Ask about our products, prices and stock.</p>
+
+    <div class="panel d-flex flex-column">
+        @* aria-live: screen readers announce new messages. *@
+        <div id="chatMessages" class="chat-messages p-3" aria-live="polite">
+            <div class="chat-bubble chat-assistant">Hi! What are you looking for today?</div>
+        </div>
+
+        <div class="border-top p-3">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                @foreach (var prompt in samplePrompts)
+                {
+                    <button type="button" class="btn btn-sm btn-light border" data-prompt="@prompt">@prompt</button>
+                }
+            </div>
+
+            <form id="chatForm" asp-action="Ask" method="post" class="d-flex gap-2">
+                <input class="form-control" id="chatInput" name="message" type="text" autocomplete="off"
+                       maxlength="@AssistantController.MaxMessageLength" placeholder="Ask a question" aria-label="Your question" />
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <div id="chatError" class="text-danger small mt-2" role="alert"></div>
+        </div>
+    </div>
+
+    <p class="small text-secondary mt-2">Each question is answered on its own, without memory of earlier ones.</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/assistant.js" asp-append-version="true"></script>
+}
