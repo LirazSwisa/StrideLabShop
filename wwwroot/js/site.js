@@ -1,4 +1,13 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+document.addEventListener("DOMContentLoaded", () => {
+    // Show/Hide password. Each button names the id of its input: data-toggle-password="Password"
+    document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+        const input = document.getElementById(button.dataset.togglePassword);
 
-// Write your JavaScript code.
+        button.addEventListener("click", () => {
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            button.textContent = show ? "Hide" : "Show";
+            button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+    });
+});

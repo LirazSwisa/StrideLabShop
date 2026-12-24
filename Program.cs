@@ -1,4 +1,5 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using StrideLabShop.Data;
 
@@ -24,6 +25,17 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true; // sent even without a cookie-consent banner
 });
 
+// Authentication: after login, the user's claims (id, name, email, role) are stored in an encrypted cookie.
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";               // guests are sent here
+        options.AccessDeniedPath = "/Account/AccessDenied"; // logged in, but wrong role
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+    });
+
 var app = builder.Build();
 
 // ---------- Create and seed the database on startup ----------
@@ -48,7 +60,8 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseSession();
-app.UseAuthorization();
+app.UseAuthentication(); // who is the user? (reads the login cookie)
+app.UseAuthorization();  // is this user allowed here? (checks [Authorize])
 
 // Serves the files in wwwroot (css, js, images).
 app.MapStaticAssets();

@@ -1,0 +1,19 @@
+@* One-time messages: TempData is removed after it is read, so each alert shows once. *@
+@{
+    var alerts = new[]
+    {
+        (Message: TempData["SuccessMessage"] as string, Style: "alert-success"),
+        (Message: TempData["ErrorMessage"] as string, Style: "alert-danger"),
+        (Message: TempData["Info"] as string, Style: "alert-info")
+    };
+}
+
+@foreach (var alert in alerts.Where(a => a.Message != null))
+{
+    <div class="container mt-3">
+        <div class="alert @alert.Style alert-dismissible mb-0" role="alert">
+            @alert.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+}

@@ -145,3 +145,25 @@ body {
   width: 35%;
   font-weight: 600;
 }
+
+/* ---------- Account pages ---------- */
+
+.auth-panel {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+/* Class added by ASP.NET Core to inputs that failed validation. */
+.input-validation-error {
+  border-color: var(--bs-danger);
+}
+
+.validation-summary-errors ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Keeps a very long name from breaking the navbar. */
+.user-greeting {
+  max-width: 14rem;
+}

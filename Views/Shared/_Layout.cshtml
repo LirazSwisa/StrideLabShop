@@ -10,7 +10,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-md bg-white border-bottom">
+        <nav class="navbar navbar-expand-lg bg-white border-bottom">
             <div class="container">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">Stride<span>Lab</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -29,30 +29,60 @@
                             </span>
                         </li>
                     </ul>
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav align-items-lg-center">
                         <li class="nav-item">
                             <span class="nav-link disabled" aria-disabled="true">
                                 Cart <span class="badge rounded-pill text-bg-secondary">0</span>
                             </span>
                         </li>
-                        <li class="nav-item">
-                            <span class="nav-link disabled" aria-disabled="true">Login / Register</span>
-                        </li>
+                        @* Hiding links is only cosmetic: the server enforces access with [Authorize]. *@
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Customer"))
+                            {
+                                <li class="nav-item">
+                                    <span class="nav-link disabled" aria-disabled="true">
+                                        My Orders <span class="badge text-bg-light border">Soon</span>
+                                    </span>
+                                </li>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                                </li>
+                            }
+                            <li class="nav-item">
+                                <span class="navbar-text d-flex align-items-center gap-2 px-lg-2">
+                                    <span class="user-greeting text-truncate">Hello, @User.Identity.Name</span>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <span class="badge text-bg-dark">Admin</span>
+                                    }
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-sm btn-light border">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-    @if (TempData["Info"] is string info)
-    {
-        <div class="container mt-3">
-            <div class="alert alert-info alert-dismissible mb-0" role="alert">
-                @info
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        </div>
-    }
+    <partial name="_Alerts" />
 
     <main class="container flex-grow-1 py-4">
         @RenderBody()
