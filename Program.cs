@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using StrideLabShop.Data;
+using StrideLabShop.Services;
 
 // Always format prices and dates the same way ($1,234.50), whatever the computer's region settings are.
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
@@ -24,6 +25,10 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;    // JavaScript cannot read the cookie
     options.Cookie.IsEssential = true; // sent even without a cookie-consent banner
 });
+
+// Shopping cart logic. IHttpContextAccessor gives the service access to the session and the current user.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CartService>();
 
 // Authentication: after login, the user's claims (id, name, email, role) are stored in an encrypted cookie.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

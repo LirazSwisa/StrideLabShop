@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StrideLabShop.Data;
 using StrideLabShop.Models;
+using StrideLabShop.Services;
 using StrideLabShop.ViewModels;
 
 namespace StrideLabShop.Controllers;
@@ -13,11 +14,13 @@ namespace StrideLabShop.Controllers;
 public class AccountController : Controller
 {
     private readonly AppDbContext _context;
+    private readonly CartService _cartService;
     private readonly PasswordHasher<User> _passwordHasher = new();
 
-    public AccountController(AppDbContext context)
+    public AccountController(AppDbContext context, CartService cartService)
     {
         _context = context;
+        _cartService = cartService;
     }
 
     // GET /Account/Register
@@ -142,7 +145,8 @@ public class AccountController : Controller
         return View();
     }
 
-    // Creates the login cookie and stores basic info in the session.
+    // Used by both Login and Register: creates the login cookie, stores basic info in the session,
+    // and moves the guest's cart into the user's cart.
     private async Task SignInUserAsync(User user)
     {
         var claims = new List<Claim>
@@ -160,6 +164,12 @@ public class AccountController : Controller
 
         HttpContext.Session.SetString("UserName", user.FullName);
         HttpContext.Session.SetString("LoginTime", DateTime.UtcNow.ToString("O")); // ISO 8601, UTC
+
+        var movedEverything = await _cartService.MergeSessionCartToUserAsync(user.Id);
+        if (!movedEverything)
+        {
+            TempData["Info"] = "Some cart quantities were lowered or removed because of limited stock.";
+        }
     }
 
     private ViewResult EmailAlreadyExists(RegisterViewModel model)

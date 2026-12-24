@@ -52,10 +52,11 @@
 
             @if (inStock)
             {
-                <form asp-controller="Products" asp-action="PurchaseComingSoon" method="post" class="d-grid gap-2 mb-2">
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-grid gap-2 mb-2">
+                    <input type="hidden" name="productId" value="@Model.Id" />
                     <input type="hidden" name="returnUrl" value="@currentUrl" />
                     <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
-                    <button type="submit" class="btn btn-outline-primary btn-sm">Buy Now</button>
+                    <button type="submit" class="btn btn-outline-primary btn-sm" asp-controller="Cart" asp-action="BuyNow">Buy Now</button>
                 </form>
             }
             else

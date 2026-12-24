@@ -65,10 +65,13 @@
 
         @if (inStock)
         {
-            <form asp-controller="Products" asp-action="PurchaseComingSoon" method="post" class="d-flex flex-wrap gap-2 mb-4">
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex flex-wrap gap-2 mb-4">
+                <input type="hidden" name="productId" value="@Model.Id" />
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                <input class="form-control quantity-input" type="number" name="quantity" value="1" min="1"
+                       max="@Model.StockQuantity" required aria-label="Quantity" />
                 <button type="submit" class="btn btn-primary btn-lg">Add to Cart</button>
-                <button type="submit" class="btn btn-outline-primary btn-lg">Buy Now</button>
+                <button type="submit" class="btn btn-outline-primary btn-lg" asp-controller="Cart" asp-action="BuyNow">Buy Now</button>
             </form>
         }
         else

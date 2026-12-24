@@ -1,0 +1,16 @@
+@model Order
+@{
+    ViewData["Title"] = "Order confirmed";
+}
+
+<h1 class="h3">Thank you for your order!</h1>
+<p class="text-secondary">Order #@Model.Id was placed and paid.</p>
+
+@if (TempData["ShippingAddress"] is string address)
+{
+    <p>Shipping to: <strong>@address</strong></p>
+}
+
+<partial name="_OrderSummary" />
+<a class="btn btn-primary" asp-controller="Home" asp-action="Index" asp-fragment="catalog">Continue shopping</a>
+<a class="btn btn-light border" asp-action="Index">My Orders</a>

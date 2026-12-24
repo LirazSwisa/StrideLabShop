@@ -1,0 +1,98 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<h1 class="h3 mb-3">Your cart</h1>
+
+@foreach (var notice in Model.Notices)
+{
+    <div class="alert alert-info" role="alert">@notice</div>
+}
+
+@if (Model.Items.Count == 0)
+{
+    <div class="panel text-center p-5">
+        <h2 class="h5">Your cart is empty</h2>
+        <p class="text-secondary">Find something for your next run.</p>
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index" asp-fragment="catalog">Browse products</a>
+    </div>
+}
+else
+{
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="panel table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col" class="text-end">Price</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col" class="text-end">Subtotal</th>
+                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img class="thumb" src="@Url.Content("~" + item.ImageUrl)" alt="" />
+                                        <a class="link-body-emphasis fw-semibold text-decoration-none" asp-controller="Products"
+                                           asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    @if (item.HasActiveDiscount)
+                                    {
+                                        <span class="price-sale fw-semibold">@item.UnitPrice.ToString("C")</span>
+                                        <del class="small text-secondary d-block">@item.Price.ToString("C")</del>
+                                    }
+                                    else
+                                    {
+                                        @item.UnitPrice.ToString("C")
+                                    }
+                                </td>
+                                <td>
+                                    <form asp-action="UpdateQuantity" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input class="form-control form-control-sm quantity-input" type="number" name="quantity"
+                                               value="@item.Quantity" min="1" max="@item.StockQuantity" required
+                                               aria-label="Quantity of @item.Name" />
+                                        <button type="submit" class="btn btn-sm btn-light border">Update</button>
+                                    </form>
+                                </td>
+                                <td class="text-end fw-semibold">@item.LineTotal.ToString("C")</td>
+                                <td class="text-end">
+                                    <form asp-action="Remove" method="post">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove @item.Name">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel p-3">
+                <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                    <span>Total</span>
+                    <span>@Model.Total.ToString("C")</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Checkout" asp-action="Index">Proceed to Checkout</a>
+                    <a class="btn btn-light border" asp-controller="Home" asp-action="Index" asp-fragment="catalog">Continue shopping</a>
+                </div>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <p class="small text-secondary mt-3 mb-0">You'll be asked to log in. Your cart will be kept.</p>
+                }
+            </div>
+        </div>
+    </div>
+}

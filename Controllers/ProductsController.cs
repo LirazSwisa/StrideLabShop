@@ -49,16 +49,4 @@ public class ProductsController : Controller
 
         return View(model);
     }
-
-    // Temporary (Phase 2): "Add to Cart" and "Buy Now" both post here until the real cart exists.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult PurchaseComingSoon(string? returnUrl)
-    {
-        // TempData survives exactly one redirect, so the banner shows once.
-        TempData["Info"] = "Shopping cart and checkout will be enabled next.";
-
-        // Only redirect inside our own site, never to an outside address.
-        return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl : "/");
-    }
 }

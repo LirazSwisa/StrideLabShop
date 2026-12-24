@@ -1,0 +1,12 @@
+@model Order
+@* Shared by the Details and Confirmation pages. *@
+
+<div class="d-flex flex-wrap gap-4 mb-3">
+    <div>Placed @Model.OrderDate.ToString("MMM d, yyyy HH:mm") UTC</div>
+    <div>Payment: <partial name="_StatusBadge" model="Model.PaymentStatus" /></div>
+    <div>Delivery: <partial name="_StatusBadge" model="Model.Status" /></div>
+</div>
+
+<div class="panel table-responsive mb-4">
+    <partial name="_OrderItemsTable" />
+</div>

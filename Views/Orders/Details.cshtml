@@ -1,0 +1,8 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<h1 class="h3 mb-3">Order #@Model.Id</h1>
+<partial name="_OrderSummary" />
+<a class="btn btn-light border" asp-action="Index">Back to My Orders</a>

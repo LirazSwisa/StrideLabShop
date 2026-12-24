@@ -31,9 +31,7 @@
                     </ul>
                     <ul class="navbar-nav align-items-lg-center">
                         <li class="nav-item">
-                            <span class="nav-link disabled" aria-disabled="true">
-                                Cart <span class="badge rounded-pill text-bg-secondary">0</span>
-                            </span>
+                            <a class="nav-link" asp-controller="Cart" asp-action="Index">Cart @await Component.InvokeAsync("CartBadge")</a>
                         </li>
                         @* Hiding links is only cosmetic: the server enforces access with [Authorize]. *@
                         @if (User.Identity?.IsAuthenticated == true)
@@ -41,9 +39,7 @@
                             @if (User.IsInRole("Customer"))
                             {
                                 <li class="nav-item">
-                                    <span class="nav-link disabled" aria-disabled="true">
-                                        My Orders <span class="badge text-bg-light border">Soon</span>
-                                    </span>
+                                    <a class="nav-link" asp-controller="Orders" asp-action="Index">My Orders</a>
                                 </li>
                             }
                             @if (User.IsInRole("Admin"))
