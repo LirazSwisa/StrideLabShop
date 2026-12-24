@@ -1,9 +1,102 @@
+@model CatalogViewModel
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Shop";
 }
 
-<div class="text-center">
-    <h1 class="display-4">StrideLabShop</h1>
-    <p class="lead">Sports &amp; running gear</p>
-    <p>Active products in the database: <strong>@ViewBag.ProductCount</strong></p>
+<section class="hero">
+    <h1>Gear for your next run.</h1>
+    <p class="lead text-secondary mb-0">
+        <strong class="text-body">@Model.TotalActiveProductsCount</strong> products available for running, training and recovery.
+    </p>
+</section>
+
+<div class="row g-4" id="catalog">
+    <aside class="col-lg-3">
+        <button class="btn btn-light border w-100 d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#filters" aria-expanded="false" aria-controls="filters">
+            Search and filter
+        </button>
+
+        @* method="get" puts the filters in the URL, so results can be bookmarked and shared. *@
+        <div class="collapse d-lg-block filter-panel" id="filters">
+            <form asp-controller="Home" asp-action="Index" asp-fragment="catalog" method="get" class="panel p-3 mt-3 mt-lg-0">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="searchQuery">Search</label>
+                    <input class="form-control" type="search" id="searchQuery" name="searchQuery"
+                           value="@Model.SearchQuery" placeholder="Name, category or spec" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="categoryId">Category</label>
+                    <select class="form-select" id="categoryId" name="categoryId">
+                        <option value="">All categories</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id" selected="@(category.Id == Model.CategoryId)">@category.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <fieldset class="mb-3">
+                    <legend class="form-label fw-semibold fs-6">Price ($)</legend>
+                    <div class="d-flex gap-2">
+                        <input class="form-control" type="number" name="minPrice" min="0" step="0.01"
+                               value="@Model.MinPrice" placeholder="Min" aria-label="Minimum price" />
+                        <input class="form-control" type="number" name="maxPrice" min="0" step="0.01"
+                               value="@Model.MaxPrice" placeholder="Max" aria-label="Maximum price" />
+                    </div>
+                </fieldset>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="inStockOnly" name="inStockOnly" value="true"
+                           checked="@Model.InStockOnly" />
+                    <label class="form-check-label" for="inStockOnly">In stock only</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="onSaleOnly" name="onSaleOnly" value="true"
+                           checked="@Model.OnSaleOnly" />
+                    <label class="form-check-label" for="onSaleOnly">On sale only</label>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="sortBy">Sort by</label>
+                    <select class="form-select" id="sortBy" name="sortBy">
+                        <option value="default" selected="@(Model.SortBy == "default")">Default</option>
+                        <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Price: low to high</option>
+                        <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Price: high to low</option>
+                        <option value="popularity" selected="@(Model.SortBy == "popularity")">Most popular</option>
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Apply</button>
+                    <a class="btn btn-light border" asp-controller="Home" asp-action="Index" asp-fragment="catalog">Clear Filters</a>
+                </div>
+            </form>
+        </div>
+    </aside>
+
+    <section class="col-lg-9">
+        <h2 class="h5 mb-3">Showing @Model.Products.Count of @Model.TotalActiveProductsCount products</h2>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="panel text-center p-5">
+                <h3 class="h5">No products match your filters</h3>
+                <p class="text-secondary">Try a different search term or a wider price range.</p>
+                <a class="btn btn-primary" asp-controller="Home" asp-action="Index" asp-fragment="catalog">Clear Filters</a>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+                @foreach (var product in Model.Products)
+                {
+                    <div class="col">
+                        <partial name="_ProductCard" model="product" />
+                    </div>
+                }
+            </div>
+        }
+    </section>
 </div>

@@ -1,5 +1,9 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using StrideLabShop.Data;
+
+// Always format prices and dates the same way ($1,234.50), whatever the computer's region settings are.
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
 
 var builder = WebApplication.CreateBuilder(args);
 
