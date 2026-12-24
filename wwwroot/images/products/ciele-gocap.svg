@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Ciele GOCap Running Cap">
+  <rect width="600" height="600" fill="#fef3c7"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="300" cy="400" rx="190" ry="12" fill="#0f172a" opacity="0.12"/>
+  <path d="M140 340 C130 210 210 150 295 150 C390 150 440 230 440 340 Z" fill="#0f766e"/>
+  <path d="M295 150 C240 200 230 280 235 340 H355 C365 280 350 200 295 150 Z" fill="#fbbf24"/>
+  <path d="M355 335 C430 320 520 340 545 375 C480 372 420 372 355 372 H140 V340 Z" fill="#134e4a"/>
+  <circle cx="295" cy="150" r="10" fill="#134e4a"/>
+  <rect x="262" y="255" width="66" height="40" rx="5" fill="#f8fafc"/><path d="M272 275 H318" stroke="#0f766e" stroke-width="6"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Ciele GOCap Running Cap</text>
+</svg>

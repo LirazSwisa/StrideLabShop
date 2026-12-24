@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nike Pegasus 41">
+  <rect width="600" height="600" fill="#fee2e2"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="300" cy="440" rx="200" ry="12" fill="#0f172a" opacity="0.12"/>
+  <path d="M104 412 C200 420 380 426 505 406 C495 428 470 434 440 434 L150 434 C120 434 108 426 104 412 Z" fill="#111827"/>
+  <path d="M100 352 C200 372 380 382 522 350 C540 362 532 402 500 414 C380 428 220 426 128 424 C100 420 88 380 100 352 Z" fill="#ffffff"/>
+  <path d="M108 362 C98 310 102 262 122 226 C132 208 150 210 160 226 C176 252 212 258 244 236 L286 198 C296 190 308 194 314 204 C340 248 392 284 452 300 C500 312 526 330 524 356 C390 386 220 380 108 362 Z" fill="#dc2626"/>
+  <path d="M438 296 C500 310 528 330 524 356 C500 362 474 366 446 368 C462 340 458 316 438 296 Z" fill="#fde047" opacity="0.55"/>
+  <path d="M108 362 C100 318 102 276 114 244 C136 280 150 320 150 368 Z" fill="#fde047" opacity="0.8"/>
+  <path d="M122 226 C132 208 150 210 160 226 C176 252 212 258 244 236" fill="none" stroke="#0f172a" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  <path d="M268 238 L304 216" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M292 264 L328 242" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M322 286 L358 264" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M354 304 L390 282" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M180 345 C230 340 270 320 300 285 C300 330 260 360 180 345 Z" fill="#fde047"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Nike Pegasus 41</text>
+</svg>

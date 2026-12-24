@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nathan SpeedDraw Plus Flask">
+  <rect width="600" height="600" fill="#cffafe"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <rect x="278" y="75" width="44" height="36" rx="10" fill="#0f172a"/>
+  <path d="M240 145 Q240 105 280 105 H320 Q360 105 360 145 Z" fill="#334155"/>
+  <path d="M225 145 H375 C385 220 355 250 365 300 C375 360 385 420 370 460 Q365 475 345 475 H255 Q235 475 230 460 C215 420 225 360 235 300 C245 250 215 220 225 145 Z" fill="#06b6d4"/>
+  <path d="M232 250 H368 L372 390 H228 Z" fill="#0f172a"/>
+  <path d="M368 262 C450 265 450 375 372 378" fill="none" stroke="#0f172a" stroke-width="24"/>
+  <path d="M250 285 H350" stroke="#a3e635" stroke-width="7" stroke-linecap="round"/>
+  <path d="M250 170 V230" stroke="#cffafe" stroke-width="9" stroke-linecap="round"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Nathan SpeedDraw Plus Flask</text>
+</svg>

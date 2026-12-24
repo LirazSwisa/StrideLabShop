@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="ASICS Gel-Nimbus 26">
+  <rect width="600" height="600" fill="#e0f2fe"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="300" cy="454" rx="200" ry="12" fill="#0f172a" opacity="0.12"/>
+  <path d="M104 426 C200 434 380 440 505 420 C495 442 470 448 440 448 L150 448 C120 448 108 440 104 426 Z" fill="#0f766e"/>
+  <path d="M100 352 C200 372 380 382 522 350 C540 362 532 416 500 428 C380 442 220 440 128 438 C100 434 88 380 100 352 Z" fill="#f1f5f9"/>
+  <path d="M108 362 C98 310 102 262 122 226 C132 208 150 210 160 226 C176 252 212 258 244 236 L286 198 C296 190 308 194 314 204 C340 248 392 284 452 300 C500 312 526 330 524 356 C390 386 220 380 108 362 Z" fill="#0e7490"/>
+  <path d="M438 296 C500 310 528 330 524 356 C500 362 474 366 446 368 C462 340 458 316 438 296 Z" fill="#a5f3fc" opacity="0.55"/>
+  <path d="M108 362 C100 318 102 276 114 244 C136 280 150 320 150 368 Z" fill="#a5f3fc" opacity="0.8"/>
+  <path d="M122 226 C132 208 150 210 160 226 C176 252 212 258 244 236" fill="none" stroke="#0f172a" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  <path d="M268 238 L304 216" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M292 264 L328 242" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M322 286 L358 264" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M354 304 L390 282" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M190 350 L280 285 M220 285 L300 355" stroke="#a5f3fc" stroke-width="10" stroke-linecap="round"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">ASICS Gel-Nimbus 26</text>
+</svg>

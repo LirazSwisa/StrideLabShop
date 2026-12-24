@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Suunto Race">
+  <rect width="600" height="600" fill="#d1fae5"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M240 195 L252 70 Q300 56 348 70 L360 195 Z M240 375 L252 500 Q300 514 348 500 L360 375 Z" fill="#1f2937"/>
+  <rect x="286" y="420" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="442" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="464" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="486" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="171" y="222" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="171" y="272" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="171" y="322" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="411" y="227" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="411" y="317" width="18" height="26" rx="5" fill="#64748b"/>
+  <circle cx="300" cy="285" r="120" fill="#a8a29e"/>
+  <circle cx="300" cy="285" r="104" fill="#052e16"/>
+  <path d="M212 325 L255 262 L282 298 L322 236 L388 325 A97 97 0 0 1 212 325 Z" fill="#16a34a"/>
+  <path d="M225 340 C265 300 300 350 372 320" fill="none" stroke="#fde047" stroke-width="5" stroke-dasharray="10 8"/>
+  <text x="300" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">1 240 m</text>
+
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Suunto Race</text>
+</svg>

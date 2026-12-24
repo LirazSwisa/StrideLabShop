@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="lululemon Fast and Free Tight">
+  <rect width="600" height="600" fill="#fce7f3"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M215 90 H385 L405 230 L375 490 H325 L300 250 L275 490 H225 L195 230 Z" fill="#831843"/>
+  <path d="M213 90 H387 L394 138 H206 Z" fill="#9d174d"/>
+  <path d="M200 215 L238 205 L232 290 L204 300 Z M400 215 L362 205 L368 290 L396 300 Z" fill="#be185d"/>
+  <path d="M229 470 H275 M325 470 H371" stroke="#fbcfe8" stroke-width="5"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">lululemon Fast and Free Tight</text>
+</svg>

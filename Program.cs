@@ -1,0 +1,57 @@
+using Microsoft.EntityFrameworkCore;
+using StrideLabShop.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// ---------- Services (dependency injection container) ----------
+
+builder.Services.AddControllersWithViews();
+
+// Database: one AppDbContext instance per HTTP request, backed by a SQLite file.
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Session: data is kept in server memory; the browser only holds a session-id cookie.
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromHours(1);
+    options.Cookie.HttpOnly = true;    // JavaScript cannot read the cookie
+    options.Cookie.IsEssential = true; // sent even without a cookie-consent banner
+});
+
+var app = builder.Build();
+
+// ---------- Create and seed the database on startup ----------
+
+// AppDbContext is a scoped service, so outside of a request we need to create a scope ourselves.
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    DbInitializer.Initialize(context);
+}
+
+// ---------- HTTP request pipeline (order matters) ----------
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseSession();
+app.UseAuthorization();
+
+// Serves the files in wwwroot (css, js, images).
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+app.Run();

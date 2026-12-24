@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Theragun Relief">
+  <rect width="600" height="600" fill="#dbeafe"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path fill-rule="evenodd" d="M215 170 H400 C425 170 432 195 418 215 L318 440 C308 462 270 462 258 440 L190 215 C182 190 195 170 215 170 Z M255 235 L292 375 L350 235 Z" fill="#1e3a8a"/>
+  <path d="M215 170 H400 C425 170 432 195 418 215 L414 222 H192 C182 190 195 170 215 170 Z" fill="#2563eb"/>
+  <rect x="140" y="184" width="60" height="24" rx="5" fill="#94a3b8"/>
+  <circle cx="122" cy="196" r="36" fill="#0f172a"/>
+  <circle cx="385" cy="196" r="10" fill="#e0f2fe"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Theragun Relief</text>
+</svg>

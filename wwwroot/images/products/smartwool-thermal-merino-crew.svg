@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Smartwool Thermal Merino Crew">
+  <rect width="600" height="600" fill="#e7e5e4"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M245 115 C265 138 335 138 355 115 L425 140 L500 430 L445 445 L400 290 V470 H200 V290 L155 445 L100 430 L175 140 Z" fill="#7f1d1d"/>
+  <path d="M190 215 H410 M194 245 H406 M202 275 H398" stroke="#fca5a5" stroke-width="8" stroke-dasharray="14 8"/>
+  <path d="M245 115 C265 138 335 138 355 115" fill="none" stroke="#450a0a" stroke-width="12"/>
+  <path d="M200 458 H400 M106 416 L158 432 M494 416 L442 432" stroke="#450a0a" stroke-width="10"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Smartwool Thermal Merino Crew</text>
+</svg>

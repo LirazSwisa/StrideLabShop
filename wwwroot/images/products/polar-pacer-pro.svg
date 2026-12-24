@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Polar Pacer Pro">
+  <rect width="600" height="600" fill="#ffe4e6"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M240 195 L252 70 Q300 56 348 70 L360 195 Z M240 375 L252 500 Q300 514 348 500 L360 375 Z" fill="#be123c"/>
+  <rect x="286" y="420" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="442" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="464" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="486" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="183" y="222" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="183" y="272" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="183" y="322" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="399" y="227" width="18" height="26" rx="5" fill="#64748b"/>
+  <rect x="399" y="317" width="18" height="26" rx="5" fill="#64748b"/>
+  <circle cx="300" cy="285" r="108" fill="#94a3b8"/>
+  <circle cx="300" cy="285" r="92" fill="#0f172a"/>
+  <text x="300" y="265" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">10:09</text>
+  <path d="M225 305 H262 L275 280 L292 330 L308 292 L318 305 H375" fill="none" stroke="#ef4444" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="300" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#fca5a5">142 bpm</text>
+
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Polar Pacer Pro</text>
+</svg>

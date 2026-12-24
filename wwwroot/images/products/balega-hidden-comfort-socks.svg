@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Balega Hidden Comfort Socks">
+  <rect width="600" height="600" fill="#e0f2fe"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <g transform="translate(-10 -40)"><path d="M165 150 H255 V225 C300 245 350 245 380 262 C410 285 395 325 355 325 H220 C175 325 160 290 162 250 Z" fill="#0ea5e9"/>
+    <path d="M340 250 C420 255 410 325 355 325 H335 C350 300 350 275 340 250 Z" fill="#f97316"/>
+    <path d="M162 250 C160 290 175 325 220 325 C225 285 200 255 162 250 Z" fill="#f97316"/>
+    <path d="M165 150 H255 V172 H165 Z" fill="#0369a1"/></g>
+  <g transform="translate(50 150)"><path d="M165 150 H255 V225 C300 245 350 245 380 262 C410 285 395 325 355 325 H220 C175 325 160 290 162 250 Z" fill="#0ea5e9"/>
+    <path d="M340 250 C420 255 410 325 355 325 H335 C350 300 350 275 340 250 Z" fill="#f97316"/>
+    <path d="M162 250 C160 290 175 325 220 325 C225 285 200 255 162 250 Z" fill="#f97316"/>
+    <path d="M165 150 H255 V172 H165 Z" fill="#0369a1"/></g>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Balega Hidden Comfort Socks</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Patagonia Houdini Jacket">
+  <rect width="600" height="600" fill="#ccfbf1"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M240 130 C235 60 365 60 360 130 L345 160 H255 Z" fill="#0f766e"/>
+  <path d="M262 135 C262 92 338 92 338 135 L326 156 H274 Z" fill="#134e4a"/>
+  <path d="M245 140 L170 170 L105 400 L160 420 L195 300 V470 H405 V300 L440 420 L495 400 L430 170 L355 140 L300 165 Z" fill="#14b8a6"/>
+  <path d="M300 163 V470" stroke="#f97316" stroke-width="7"/>
+  <rect x="325" y="225" width="55" height="48" rx="5" fill="#0d9488"/>
+  <path d="M325 232 H380" stroke="#f97316" stroke-width="5"/>
+  <path d="M195 455 H405 M112 385 L165 402 M488 385 L435 402" stroke="#0f766e" stroke-width="8"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Patagonia Houdini Jacket</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nike Dri-FIT Miler Running Top">
+  <rect width="600" height="600" fill="#e0e7ff"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M235 120 C260 150 340 150 365 120 L440 150 L500 250 L435 285 L415 255 V460 H185 V255 L165 285 L100 250 L160 150 Z" fill="#4f46e5"/>
+  <path d="M235 120 C260 150 340 150 365 120" fill="none" stroke="#c7d2fe" stroke-width="10"/>
+  <path d="M185 255 V460 H215 V200 Z M415 255 V460 H385 V200 Z" fill="#3730a3"/>
+  <path d="M215 445 H385" stroke="#c7d2fe" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="330" y="205" width="36" height="7" rx="3" fill="#f8fafc"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Nike Dri-FIT Miler Running Top</text>
+</svg>

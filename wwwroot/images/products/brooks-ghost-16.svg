@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Brooks Ghost 16">
+  <rect width="600" height="600" fill="#dbeafe"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="300" cy="444" rx="200" ry="12" fill="#0f172a" opacity="0.12"/>
+  <path d="M104 416 C200 424 380 430 505 410 C495 432 470 438 440 438 L150 438 C120 438 108 430 104 416 Z" fill="#334155"/>
+  <path d="M100 352 C200 372 380 382 522 350 C540 362 532 406 500 418 C380 432 220 430 128 428 C100 424 88 380 100 352 Z" fill="#f8fafc"/>
+  <path d="M108 362 C98 310 102 262 122 226 C132 208 150 210 160 226 C176 252 212 258 244 236 L286 198 C296 190 308 194 314 204 C340 248 392 284 452 300 C500 312 526 330 524 356 C390 386 220 380 108 362 Z" fill="#1d4ed8"/>
+  <path d="M438 296 C500 310 528 330 524 356 C500 362 474 366 446 368 C462 340 458 316 438 296 Z" fill="#fb923c" opacity="0.55"/>
+  <path d="M108 362 C100 318 102 276 114 244 C136 280 150 320 150 368 Z" fill="#fb923c" opacity="0.8"/>
+  <path d="M122 226 C132 208 150 210 160 226 C176 252 212 258 244 236" fill="none" stroke="#0f172a" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  <path d="M268 238 L304 216" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M292 264 L328 242" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M322 286 L358 264" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M354 304 L390 282" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M205 350 L245 300 L275 352" fill="none" stroke="#fb923c" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">Brooks Ghost 16</text>
+</svg>

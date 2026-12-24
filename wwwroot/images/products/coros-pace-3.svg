@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="COROS PACE 3">
+  <rect width="600" height="600" fill="#ffedd5"/>
+  <circle cx="300" cy="285" r="225" fill="#ffffff" opacity="0.55"/>
+  <path d="M240 195 L252 70 Q300 56 348 70 L360 195 Z M240 375 L252 500 Q300 514 348 500 L360 375 Z" fill="#fdba74"/>
+  <rect x="286" y="420" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="442" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="464" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <rect x="286" y="486" width="28" height="7" rx="3.5" fill="#0f172a" opacity="0.35"/>
+  <circle cx="300" cy="285" r="104" fill="#f97316"/>
+  <circle cx="300" cy="285" r="88" fill="#1f2937"/>
+  <path d="M300 285 L300 220 M300 285 L345 310" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="300" cy="285" r="8" fill="#f97316"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(0 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(30 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(60 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(90 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(120 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(150 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(180 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(210 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(240 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(270 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(300 300 285)"/>
+  <path d="M300 203 V215" stroke="#f97316" stroke-width="5" transform="rotate(330 300 285)"/>
+
+  <text x="300" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1f2937">COROS PACE 3</text>
+</svg>
