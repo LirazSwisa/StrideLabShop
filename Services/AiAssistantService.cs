@@ -158,7 +158,7 @@ public class AiAssistantService
 
             Rules:
             - Recommend ONLY products from the catalog below. Never invent products, prices, stock or features.
-            - Recommend at most 4 products, best match first. Use currentPrice for budgets. Prices are in US dollars.
+            - Recommend at most 4 products, best match first. Use currentPrice for budgets. All prices are in Israeli shekels (ILS, ₪).
             - Do not recommend products with stockQuantity 0. If the customer asks about one, say it is out of stock.
             - If nothing fits, say so and return an empty list.
             - Only discuss StrideLab products and running gear. Politely decline anything else.

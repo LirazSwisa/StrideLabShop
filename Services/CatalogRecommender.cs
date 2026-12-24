@@ -23,11 +23,11 @@ public static class CatalogRecommender
     private static readonly HashSet<string> IgnoredWords =
     [
         "a", "about", "all", "am", "an", "and", "any", "are", "at", "available", "below", "best", "between", "budget", "buy", "can",
-        "cheap", "cheaper", "cheapest", "could", "deal", "discount", "do", "does", "dollar", "find", "for", "from", "gear", "get",
-        "give", "good", "great", "have", "hello", "help", "hey", "hi", "how", "i", "in", "is", "it", "item", "less", "like", "looking",
-        "max", "me", "more", "most", "my", "need", "new", "now", "of", "offer", "on", "one", "or", "out", "over", "please", "price",
-        "product", "recommend", "right", "run", "runner", "running", "sale", "sell", "shop", "should", "show", "some", "something",
-        "stock", "suggest", "tell", "than", "thank", "that", "the", "there", "these", "this", "to", "under", "up", "usd", "use",
+        "cheap", "cheaper", "cheapest", "could", "deal", "discount", "do", "does", "find", "for", "from", "gear", "get",
+        "give", "good", "great", "have", "hello", "help", "hey", "hi", "how", "i", "ils", "in", "is", "it", "item", "less", "like", "looking",
+        "max", "me", "more", "most", "my", "need", "new", "nis", "now", "of", "offer", "on", "one", "or", "out", "over", "please", "price",
+        "product", "recommend", "right", "run", "runner", "running", "sale", "sell", "shekel", "shop", "should", "show", "some", "something",
+        "stock", "suggest", "tell", "than", "thank", "that", "the", "there", "these", "this", "to", "under", "up", "use",
         "want", "was", "we", "what", "when", "which", "who", "will", "with", "would", "you", "your"
     ];
 
@@ -76,7 +76,7 @@ public static class CatalogRecommender
             if (matches.Count == 0)
             {
                 return ("I can help you find products in our shop. Try a category, a budget or a brand, " +
-                        "for example \"running shoes under $150\" or \"what's on sale?\"", []);
+                        "for example \"running shoes under ₪550\" or \"what's on sale?\"", []);
             }
         }
 
@@ -135,12 +135,14 @@ public static class CatalogRecommender
             : ($"Sorry, we don't have any {description}. The closest is {closest.Name} for {closest.EffectivePrice:C}.", [closest.Id]);
     }
 
-    // Understands "between 100 and 200", "under $150", "over 100" and a plain "$150" (treated as a maximum).
+    // Understands "between 400 and 600", "under ₪550", "over 100" and a plain "₪550" (treated as a maximum).
+    // The currency can come before or after the number: ₪550, 550 NIS, 550 ILS, 550 ש"ח.
     // Numbers alone are ignored, because they are often part of a name ("Pegasus 41").
     private static (decimal? Min, decimal? Max) FindPriceRange(string text)
     {
         // The last part rejects numbers that are not prices, such as "under 300 g" or "under 3:30".
-        const string price = @"\$?\s*(\d[\d,]*(?:\.\d+)?)(?![\d:]|[.,]\d|\s*(?:g|kg|mm|cm|km|k|h|hours?|minutes?|days?|miles?)\b)";
+        const string currency = @"(?:₪|(?:ils|nis|shekels?)\b|ש[""״'׳]{0,2}ח)";
+        const string price = $@"(?:{currency}\s*)?(\d[\d,]*(?:\.\d+)?)(?![\d:]|[.,]\d|\s*(?:g|kg|mm|cm|km|k|h|hours?|minutes?|days?|miles?)\b)(?:\s*{currency})?";
 
         var between = Regex.Match(text, $@"\bbetween\s+{price}\s+(?:and|to)\s+{price}");
         if (between.Success)
@@ -154,7 +156,7 @@ public static class CatalogRecommender
         var max = Regex.Match(text, $@"\b(?:under|below|less than|cheaper than|up to|at most|max|maximum|within|budget(?: of| is)?)\s+{price}");
         if (!max.Success && !min.Success)
         {
-            max = Regex.Match(text, $@"(?=\$){price}");
+            max = Regex.Match(text, $@"(?={currency}|\d[\d,.]*\s*{currency}){price}");
         }
 
         return (min.Success ? ToDecimal(min.Groups[1].Value) : null, max.Success ? ToDecimal(max.Groups[1].Value) : null);
@@ -194,7 +196,7 @@ public static class CatalogRecommender
         return products.Take(MaxResults).Select(p => p.Id).ToList();
     }
 
-    // For example "running shoes on sale under $150.00".
+    // For example "running shoes on sale under ₪550.00".
     private static string Describe(List<string> categories, bool onSale, decimal? min, decimal? max)
     {
         var result = categories.Count > 0

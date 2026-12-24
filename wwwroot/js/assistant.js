@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const messages = document.getElementById("chatMessages");
     const errorBox = document.getElementById("chatError");
     const buttons = document.querySelectorAll("[data-prompt], #chatForm button");
-    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "ILS" });
 
     // Creates an element. Text is always set with textContent, so HTML inside a message
     // is shown as plain text and never runs (protection against XSS).

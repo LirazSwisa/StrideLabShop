@@ -4,8 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using StrideLabShop.Data;
 using StrideLabShop.Services;
 
-// Always format prices and dates the same way ($1,234.50), whatever the computer's region settings are.
-CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
+// Always format prices and dates the same way (₪1,234.50), whatever the computer's region settings are.
+// en-US keeps the decimal point and English dates; only the currency symbol is changed to shekels.
+var culture = new CultureInfo("en-US");
+culture.NumberFormat.CurrencySymbol = "₪";
+CultureInfo.DefaultThreadCurrentCulture = culture;
 
 var builder = WebApplication.CreateBuilder(args);
 

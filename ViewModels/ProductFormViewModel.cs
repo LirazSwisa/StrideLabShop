@@ -22,8 +22,8 @@ public class ProductFormViewModel : IValidatableObject
     public int? CategoryId { get; set; }
 
     [Required(ErrorMessage = "Please enter a price.")]
-    [Range(0.01, 100000, ErrorMessage = "Price must be between $0.01 and $100,000.")]
-    [Display(Name = "Price ($)")]
+    [Range(0.01, 100000, ErrorMessage = "Price must be between ₪0.01 and ₪100,000.")]
+    [Display(Name = "Price (₪)")]
     public decimal? Price { get; set; }
 
     [Required(ErrorMessage = "Please enter the stock quantity.")]
@@ -48,7 +48,7 @@ public class ProductFormViewModel : IValidatableObject
     public IFormFile? ImageFile { get; set; }
 
     [Range(0.01, 100000, ErrorMessage = "Discount price must be greater than 0.")]
-    [Display(Name = "Discount price ($)")]
+    [Display(Name = "Discount price (₪)")]
     public decimal? DiscountPrice { get; set; }
 
     [Display(Name = "Starts (UTC)")]

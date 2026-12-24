@@ -61,7 +61,7 @@ public static class DbInitializer
         return new List<Product>
         {
             // ---------- Running Shoes ----------
-            NewProduct(shoes, "Brooks Ghost 16", 139.95m, 34, "brooks-ghost-16",
+            NewProduct(shoes, "Brooks Ghost 16", 499.00m, 34, "brooks-ghost-16",
                 "A dependable neutral daily trainer with soft, smooth cushioning for easy runs and long weekday miles.",
                 """
                 Weight: 269 g (men's US 9)
@@ -72,7 +72,7 @@ public static class DbInitializer
                 Outsole: RoadTack rubber
                 Best for: Daily road running
                 """),
-            NewProduct(shoes, "Nike Pegasus 41", 140.00m, 42, "nike-pegasus-41",
+            NewProduct(shoes, "Nike Pegasus 41", 489.00m, 42, "nike-pegasus-41",
                 "A responsive all-rounder that handles easy runs, tempo sessions and everything in between.",
                 """
                 Weight: 281 g (men's US 9)
@@ -83,7 +83,7 @@ public static class DbInitializer
                 Outsole: Waffle-inspired rubber
                 Best for: Daily road running and tempo runs
                 """),
-            NewProduct(shoes, "ASICS Gel-Nimbus 26", 160.00m, 21, "asics-gel-nimbus-26",
+            NewProduct(shoes, "ASICS Gel-Nimbus 26", 559.00m, 21, "asics-gel-nimbus-26",
                 "Plush maximum cushioning with a stable platform, made for long, comfortable distance runs.",
                 """
                 Weight: 304 g (men's US 9)
@@ -94,7 +94,7 @@ public static class DbInitializer
                 Outsole: ASICSGRIP and AHAR PLUS rubber
                 Best for: Long runs and recovery days
                 """),
-            NewProduct(shoes, "Hoka Clifton 9", 145.00m, 27, "hoka-clifton-9",
+            NewProduct(shoes, "Hoka Clifton 9", 519.00m, 27, "hoka-clifton-9",
                 "Light on the foot yet highly cushioned, with a rocker shape that keeps your stride rolling forward.",
                 """
                 Weight: 248 g (men's US 9)
@@ -105,7 +105,7 @@ public static class DbInitializer
                 Outsole: Durabrasion rubber
                 Best for: Easy runs, walking and all-day comfort
                 """),
-            NewProduct(shoes, "Saucony Endorphin Speed 4", 170.00m, 15, "saucony-endorphin-speed-4",
+            NewProduct(shoes, "Saucony Endorphin Speed 4", 599.00m, 15, "saucony-endorphin-speed-4",
                 "A versatile speed shoe with a flexible nylon plate for intervals, tempo runs and race day.",
                 """
                 Weight: 233 g (men's US 9)
@@ -116,7 +116,7 @@ public static class DbInitializer
                 Upper: Engineered mesh
                 Best for: Tempo runs, intervals and racing
                 """),
-            NewProduct(shoes, "New Balance Fresh Foam X 1080v13", 165.00m, 18, "new-balance-1080v13",
+            NewProduct(shoes, "New Balance Fresh Foam X 1080v13", 579.00m, 18, "new-balance-1080v13",
                 "A premium, ultra-soft trainer that smooths out every mile from short jogs to marathon training.",
                 """
                 Weight: 262 g (men's US 9)
@@ -127,7 +127,7 @@ public static class DbInitializer
                 Outsole: Blown rubber
                 Best for: High-mileage road training
                 """),
-            NewProduct(shoes, "adidas Adizero Adios Pro 3", 250.00m, 0, "adidas-adizero-adios-pro-3",
+            NewProduct(shoes, "adidas Adizero Adios Pro 3", 879.00m, 0, "adidas-adizero-adios-pro-3",
                 "An elite marathon racer with energy-returning foam and carbon-infused rods for chasing personal bests.",
                 """
                 Weight: 215 g (men's US 9)
@@ -138,7 +138,7 @@ public static class DbInitializer
                 Outsole: Continental rubber
                 Best for: Half marathon and marathon racing
                 """),
-            NewProduct(shoes, "Salomon Speedcross 6", 145.00m, 12, "salomon-speedcross-6",
+            NewProduct(shoes, "Salomon Speedcross 6", 509.00m, 12, "salomon-speedcross-6",
                 "An aggressive trail shoe with deep lugs that bite into mud, soft ground and steep descents.",
                 """
                 Weight: 298 g (men's US 9)
@@ -151,7 +151,7 @@ public static class DbInitializer
                 """),
 
             // ---------- GPS Watches & Trackers ----------
-            NewProduct(watches, "Garmin Forerunner 265", 449.99m, 14, "garmin-forerunner-265",
+            NewProduct(watches, "Garmin Forerunner 265", 1599.00m, 14, "garmin-forerunner-265",
                 "A bright AMOLED running watch with training readiness, daily suggested workouts and accurate multi-band GPS.",
                 """
                 Display: 1.3 inch AMOLED touchscreen
@@ -162,7 +162,7 @@ public static class DbInitializer
                 Sensors: Wrist heart rate, Pulse Ox, barometric altimeter
                 Materials: Fiber-reinforced polymer case, Gorilla Glass 3, silicone strap
                 """),
-            NewProduct(watches, "Garmin Forerunner 55", 199.99m, 25, "garmin-forerunner-55",
+            NewProduct(watches, "Garmin Forerunner 55", 699.00m, 25, "garmin-forerunner-55",
                 "An easy-to-use GPS watch for new runners, with pace guidance and suggested workouts.",
                 """
                 Display: 1.04 inch sunlight-visible MIP
@@ -173,7 +173,7 @@ public static class DbInitializer
                 Sensors: Wrist heart rate, accelerometer
                 Materials: Fiber-reinforced polymer case, silicone strap
                 """),
-            NewProduct(watches, "COROS PACE 3", 229.00m, 19, "coros-pace-3",
+            NewProduct(watches, "COROS PACE 3", 799.00m, 19, "coros-pace-3",
                 "A featherweight training watch with dual-frequency GPS and outstanding battery life for its size.",
                 """
                 Display: 1.2 inch always-on memory LCD touchscreen
@@ -184,7 +184,7 @@ public static class DbInitializer
                 Sensors: Wrist heart rate, SpO2, barometric altimeter
                 Materials: Fiber-reinforced polymer case, mineral glass
                 """),
-            NewProduct(watches, "Polar Pacer Pro", 299.95m, 11, "polar-pacer-pro",
+            NewProduct(watches, "Polar Pacer Pro", 1049.00m, 11, "polar-pacer-pro",
                 "A lightweight running watch focused on performance tests, running power and recovery tracking.",
                 """
                 Display: 1.2 inch MIP color display
@@ -195,7 +195,7 @@ public static class DbInitializer
                 Sensors: Precision Prime heart rate, barometer, compass
                 Materials: Aluminum bezel, Gorilla Glass 3, silicone strap
                 """),
-            NewProduct(watches, "Suunto Race", 449.00m, 0, "suunto-race",
+            NewProduct(watches, "Suunto Race", 1579.00m, 0, "suunto-race",
                 "A rugged adventure watch with a large AMOLED screen, offline maps and long-lasting GPS tracking.",
                 """
                 Display: 1.43 inch AMOLED touchscreen
@@ -206,7 +206,7 @@ public static class DbInitializer
                 Maps: Free offline outdoor maps
                 Materials: Stainless steel bezel, sapphire crystal, silicone strap
                 """),
-            NewProduct(watches, "Fitbit Charge 6", 159.95m, 30, "fitbit-charge-6",
+            NewProduct(watches, "Fitbit Charge 6", 559.00m, 30, "fitbit-charge-6",
                 "A slim fitness band that tracks workouts, sleep, stress and heart rate around the clock.",
                 """
                 Display: 1.04 inch AMOLED touchscreen
@@ -219,7 +219,7 @@ public static class DbInitializer
                 """),
 
             // ---------- Running Apparel ----------
-            NewProduct(apparel, "Nike Dri-FIT Miler Running Top", 40.00m, 48, "nike-dri-fit-miler-top",
+            NewProduct(apparel, "Nike Dri-FIT Miler Running Top", 139.00m, 48, "nike-dri-fit-miler-top",
                 "A soft, sweat-wicking short-sleeve top that keeps you dry on everyday runs.",
                 """
                 Material: 100% recycled polyester
@@ -229,7 +229,7 @@ public static class DbInitializer
                 Best for: Warm and mild weather
                 Care: Machine wash cold
                 """),
-            NewProduct(apparel, "Under Armour Launch 7-Inch Shorts", 40.00m, 36, "under-armour-launch-shorts",
+            NewProduct(apparel, "Under Armour Launch 7-Inch Shorts", 139.00m, 36, "under-armour-launch-shorts",
                 "Lightweight woven running shorts with a built-in brief and secure pockets.",
                 """
                 Material: Stretch-woven polyester and elastane
@@ -239,7 +239,7 @@ public static class DbInitializer
                 Features: Mesh side panels, reflective details
                 Care: Machine wash cold
                 """),
-            NewProduct(apparel, "Patagonia Houdini Jacket", 109.00m, 16, "patagonia-houdini-jacket",
+            NewProduct(apparel, "Patagonia Houdini Jacket", 379.00m, 16, "patagonia-houdini-jacket",
                 "An ultralight wind jacket that packs into its own chest pocket, ready for changing weather.",
                 """
                 Material: 100% recycled nylon ripstop
@@ -249,7 +249,7 @@ public static class DbInitializer
                 Packability: Stuffs into chest pocket
                 Best for: Windy runs and light drizzle
                 """),
-            NewProduct(apparel, "lululemon Fast and Free High-Rise Tight 25-Inch", 128.00m, 22, "lululemon-fast-and-free-tight",
+            NewProduct(apparel, "lululemon Fast and Free High-Rise Tight 25-Inch", 449.00m, 22, "lululemon-fast-and-free-tight",
                 "Barely-there running tights with a high-rise waist and plenty of pocket space.",
                 """
                 Material: Nulux (nylon and Lycra elastane)
@@ -259,7 +259,7 @@ public static class DbInitializer
                 Features: Sweat-wicking, quick-drying, reflective details
                 Care: Machine wash cold, do not tumble dry
                 """),
-            NewProduct(apparel, "Balega Hidden Comfort Running Socks", 16.00m, 60, "balega-hidden-comfort-socks",
+            NewProduct(apparel, "Balega Hidden Comfort Running Socks", 59.00m, 60, "balega-hidden-comfort-socks",
                 "Deeply cushioned no-show socks with a seamless toe to help prevent blisters.",
                 """
                 Material: Drynamix polyester, nylon and elastane blend
@@ -269,7 +269,7 @@ public static class DbInitializer
                 Quantity: 1 pair
                 Care: Machine wash warm
                 """),
-            NewProduct(apparel, "Smartwool Classic Thermal Merino Crew", 110.00m, 13, "smartwool-thermal-merino-crew",
+            NewProduct(apparel, "Smartwool Classic Thermal Merino Crew", 389.00m, 13, "smartwool-thermal-merino-crew",
                 "A warm merino base layer that regulates temperature and resists odor on cold-weather runs.",
                 """
                 Material: 100% merino wool
@@ -279,7 +279,7 @@ public static class DbInitializer
                 Best for: Cold weather and winter layering
                 Care: Machine wash gentle, tumble dry low
                 """),
-            NewProduct(apparel, "Ciele GOCap Running Cap", 45.00m, 28, "ciele-gocap",
+            NewProduct(apparel, "Ciele GOCap Running Cap", 159.00m, 28, "ciele-gocap",
                 "A soft, packable running cap that blocks the sun and dries quickly between runs.",
                 """
                 Material: COOLwick recycled polyester
@@ -291,7 +291,7 @@ public static class DbInitializer
                 """),
 
             // ---------- Fitness & Recovery Gear ----------
-            NewProduct(recovery, "Theragun Relief", 159.00m, 20, "theragun-relief",
+            NewProduct(recovery, "Theragun Relief", 559.00m, 20, "theragun-relief",
                 "A simple, quiet massage gun designed for everyday aches and post-run tightness.",
                 """
                 Speeds: 3 (1750, 2100 and 2400 PPM)
@@ -301,7 +301,7 @@ public static class DbInitializer
                 Weight: 0.6 kg
                 Charging: USB-C
                 """),
-            NewProduct(recovery, "Hyperice Hypervolt 2", 229.00m, 1, "hyperice-hypervolt-2",
+            NewProduct(recovery, "Hyperice Hypervolt 2", 799.00m, 1, "hyperice-hypervolt-2",
                 "A powerful percussion massager with a quiet motor for deep relief before and after training.",
                 """
                 Speeds: 3 (up to 2700 PPM)
@@ -311,7 +311,7 @@ public static class DbInitializer
                 Technology: QuietGlide motor, pressure sensor
                 Connectivity: Bluetooth, Hyperice app
                 """),
-            NewProduct(recovery, "TriggerPoint GRID Foam Roller", 36.99m, 40, "triggerpoint-grid-foam-roller",
+            NewProduct(recovery, "TriggerPoint GRID Foam Roller", 129.00m, 40, "triggerpoint-grid-foam-roller",
                 "A firm, multi-density foam roller that releases tight calves, quads and IT bands.",
                 """
                 Dimensions: 33 cm x 14 cm
@@ -321,7 +321,7 @@ public static class DbInitializer
                 Weight: 0.6 kg
                 Best for: Self-massage and mobility work
                 """),
-            NewProduct(recovery, "TheraBand Resistance Bands Set", 19.99m, 55, "theraband-resistance-bands",
+            NewProduct(recovery, "TheraBand Resistance Bands Set", 69.00m, 55, "theraband-resistance-bands",
                 "Three progressive resistance bands for runner strength work, warm-ups and rehab.",
                 """
                 Quantity: 3 bands (light, medium, heavy)
@@ -331,7 +331,7 @@ public static class DbInitializer
                 Best for: Hip and glute activation, rehab
                 Warning: Contains latex
                 """),
-            NewProduct(recovery, "Nathan SpeedDraw Plus Insulated Flask", 40.00m, 24, "nathan-speeddraw-plus",
+            NewProduct(recovery, "Nathan SpeedDraw Plus Insulated Flask", 139.00m, 24, "nathan-speeddraw-plus",
                 "A handheld insulated bottle with an adjustable strap and a zip pocket for phone and gels.",
                 """
                 Capacity: 532 ml (18 oz)
@@ -341,7 +341,7 @@ public static class DbInitializer
                 Valve: Race Cap with bite-top
                 Features: Reflective details
                 """),
-            NewProduct(recovery, "FlipBelt Classic Running Belt", 29.99m, 33, "flipbelt-classic",
+            NewProduct(recovery, "FlipBelt Classic Running Belt", 109.00m, 33, "flipbelt-classic",
                 "A bounce-free tubular belt that carries your phone, keys and gels close to your waist.",
                 """
                 Material: Polyester and spandex blend
@@ -351,7 +351,7 @@ public static class DbInitializer
                 Features: Internal key hook, reversible
                 Care: Machine washable
                 """),
-            NewProduct(recovery, "Manduka PRO Yoga Mat 6mm", 138.00m, 9, "manduka-pro-yoga-mat",
+            NewProduct(recovery, "Manduka PRO Yoga Mat 6mm", 479.00m, 9, "manduka-pro-yoga-mat",
                 "A dense, long-lasting mat with superior joint support for stretching, core work and yoga.",
                 """
                 Thickness: 6 mm
@@ -372,11 +372,11 @@ public static class DbInitializer
 
         var discountPrices = new Dictionary<string, decimal>
         {
-            ["Brooks Ghost 16"] = 111.95m,
-            ["Hoka Clifton 9"] = 118.00m,
-            ["Garmin Forerunner 265"] = 379.99m,
-            ["Patagonia Houdini Jacket"] = 87.00m,
-            ["Theragun Relief"] = 127.00m
+            ["Brooks Ghost 16"] = 399.00m,
+            ["Hoka Clifton 9"] = 419.00m,
+            ["Garmin Forerunner 265"] = 1349.00m,
+            ["Patagonia Houdini Jacket"] = 299.00m,
+            ["Theragun Relief"] = 449.00m
         };
 
         foreach (var (name, discountPrice) in discountPrices)
