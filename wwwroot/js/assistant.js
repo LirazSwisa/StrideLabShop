@@ -17,6 +17,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return element;
     };
 
+    // dir="auto": the browser picks right-to-left for Hebrew and left-to-right for English.
+    const createText = (className, text) => {
+        const element = create("div", className, text);
+        element.dir = "auto";
+        return element;
+    };
+
     const addMessage = (element) => {
         messages.append(element);
         messages.scrollTop = messages.scrollHeight;
@@ -51,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const createReply = (reply) => {
         const bubble = create("div", "chat-bubble chat-assistant");
-        bubble.append(create("div", "chat-answer", reply.answer));
+        bubble.append(createText("chat-answer", reply.answer));
         reply.products.forEach((product) => bubble.append(createProductCard(product)));
         bubble.append(create("div", "small text-secondary mt-2", reply.mode));
         return bubble;
@@ -77,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         data.set("message", question);
 
         const loading = createLoading();
-        addMessage(create("div", "chat-bubble chat-user", question));
+        addMessage(createText("chat-bubble chat-user", question));
         addMessage(loading);
         input.value = "";
         buttons.forEach((button) => { button.disabled = true; });
